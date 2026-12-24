@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SteadyPlate — UK Weight Loss &amp; Meal Decision Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-backdrop">
+    <div class="app-shell" id="appShell">
+      <!-- Top App Header -->
+      <header class="app-header">
+        <div class="header-top">
+          <div>
+            <div class="brand-row">
+              <span class="brand-dot" aria-hidden="true"></span>
+              <span class="brand-name">SteadyPlate</span>
+              <span class="uk-badge">UK</span>
+            </div>
+            <p class="header-subtitle" id="headerDateText">Sunday · Reporting &amp; Prep</p>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" id="cravingPauseHeaderBtn" title="30-sec Craving Pause" aria-label="Open Craving Pause">
+              ⏸ Pause
+            </button>
+            <button class="icon-btn subtle" id="resetDemoBtn" title="Reset demo state" aria-label="Reset demo data">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Persona Switcher -->
+        <div class="persona-bar" id="personaBar" role="group" aria-label="Select User Persona"></div>
+
+        <!-- Day Mode Switcher -->
+        <div class="mode-banner" id="modeBanner">
+          <div class="mode-info">
+            <span class="mode-label" id="modeTitle">Standard Day</span>
+            <span class="mode-desc" id="modeDesc">Target: 130g protein · 3 anchor meals</span>
+          </div>
+          <button class="mode-toggle-btn" id="modeToggleBtn" type="button">
+            Switch to MVD
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content -->
+      <main class="app-main" id="appMain">
+        <!-- TAB 1: TODAY -->
+        <section class="tab-panel active" id="tab-today" aria-label="Today Plan">
+          <!-- Daily Progress Card -->
+          <div class="card progress-card">
+            <div class="progress-row">
+              <div>
+                <span class="eyebrow" id="proteinEyebrow">Daily Protein Floor</span>
+                <div class="metric-big">
+                  <span id="proteinConsumed">0</span><span class="metric-unit">g</span>
+                  <span class="metric-target">/ <span id="proteinTarget">130</span>g</span>
+                </div>
+              </div>
+              <div class="hydration-widget">
+                <span class="eyebrow">Hydration</span>
+                <div class="hydration-controls">
+                  <button class="mini-round-btn" id="waterMinusBtn" type="button" aria-label="Remove 250ml water">−</button>
+                  <span class="hydration-val"><span id="waterLitres">1.0</span>L</span>
+                  <button class="mini-round-btn primary" id="waterPlusBtn" type="button" aria-label="Add 250ml water">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="proteinBarTrack">
+              <div class="progress-fill" id="proteinBarFill" style="width: 0%"></div>
+            </div>
+            <p class="progress-hint" id="proteinHint">High protein keeps afternoon cravings quiet during long sessions.</p>
+          </div>
+
+          <!-- MVD Checklist (visible when MVD mode is active) -->
+          <div class="card mvd-card hidden" id="mvdCard">
+            <div class="card-header-row">
+              <div>
+                <span class="mvd-pill">Minimum Viable Day</span>
+                <h2>3-Rule Floor Checklist</h2>
+              </div>
+              <span class="mvd-score" id="mvdScoreText">0/3</span>
+            </div>
+            <p class="muted-copy">Long list or on-call? Forget perfection. Hit these three floors and count today as a win.</p>
+            <div class="checklist" id="mvdChecklist"></div>
+          </div>
+
+          <!-- Anchor Meals Section -->
+          <div class="section-header-row">
+            <h2>Today's Anchor Meals</h2>
+            <button class="text-link-btn" id="goToIdeasFromToday" type="button">Need an idea →</button>
+          </div>
+          <div class="anchor-list" id="anchorList"></div>
+
+          <!-- Quick Craving CTA -->
+          <div class="card pause-cta-card">
+            <div class="pause-cta-content">
+              <div>
+                <h3>Late-shift or post-list craving?</h3>
+                <p>Use the 30-second check-in before grabbing biscuits from the staff room.</p>
+              </div>
+              <button class="btn-secondary" id="openCravingBtn" type="button">Take a Pause</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: INSTANT MEAL IDEA ENGINE -->
+        <section class="tab-panel" id="tab-ideas" aria-label="Meal Idea Engine">
+          <div class="card filter-card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">Decision Engine</span>
+                <h2>What should I eat right now?</h2>
+              </div>
+              <span class="match-count" id="matchCountBadge">0 matches</span>
+            </div>
+
+            <!-- Step 1: Location -->
+            <div class="filter-group">
+              <label class="filter-label">1. Where are you?</label>
+              <div class="chip-row" id="locationChips">
+                <button class="chip active" data-value="all" type="button">Anywhere</button>
+                <button class="chip" data-value="home" type="button">🏠 Home</button>
+                <button class="chip" data-value="canteen" type="button">🏥 Hospital Canteen</button>
+                <button class="chip" data-value="supermarket" type="button">🛒 UK Supermarket</button>
+                <button class="chip" data-value="highstreet" type="button">☕ Pret / Costa</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Time & Energy -->
+            <div class="filter-group">
+              <label class="filter-label">2. Time &amp; energy</label>
+              <div class="chip-row" id="timeChips">
+                <button class="chip active" data-value="all" type="button">Any time</button>
+                <button class="chip" data-value="2" type="button">2 mins (Exhausted)</button>
+                <button class="chip" data-value="10" type="button">10 mins (Low effort)</button>
+                <button class="chip" data-value="20" type="button">20 mins (Cook)</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Goal -->
+            <div class="filter-group">
+              <label class="filter-label">3. What do you need?</label>
+              <div class="chip-row" id="goalChips">
+                <button class="chip active" data-value="all" type="button">Anything</button>
+                <button class="chip" data-value="meal" type="button">Full Meal</button>
+                <button class="chip" data-value="snack" type="button">Bridge Snack</button>
+                <button class="chip" data-value="craving" type="button">Craving Fix</button>
+              </div>
+            </div>
+
+            <!-- Optional Fridge Items -->
+            <div class="filter-group" id="fridgeGroup">
+              <label class="filter-label">In the fridge / cupboard (optional)</label>
+              <div class="chip-row small" id="ingredientChips">
+                <button class="chip" data-value="eggs" type="button">Eggs</button>
+                <button class="chip" data-value="yogurt" type="button">Greek Yogurt / Skyr</button>
+                <button class="chip" data-value="chicken" type="button">Chicken</button>
+                <button class="chip" data-value="fish" type="button">Tuna / Salmon</button>
+                <button class="chip" data-value="cheese" type="button">Cottage Cheese / Feta</button>
+                <button class="chip" data-value="oats" type="button">Oats</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header-row">
+            <h2>Best Options Right Now</h2>
+            <button class="text-link-btn" id="clearFiltersBtn" type="button">Reset filters</button>
+          </div>
+          <div class="meal-results" id="mealResults"></div>
+        </section>
+
+        <!-- TAB 3: MOMENTUM & POD -->
+        <section class="tab-panel" id="tab-momentum" aria-label="Momentum and Trends">
+          <!-- Rolling Trend Chart Card -->
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">Rolling 7-Day Trend</span>
+                <h2>Weight Without Scale Panic</h2>
+              </div>
+              <button class="btn-small" id="logWeightBtn" type="button">+ Weigh-in</button>
+            </div>
+            <div class="trend-summary-row">
+              <div class="trend-stat">
+                <span class="stat-label">Latest</span>
+                <strong id="latestWeightVal">—</strong>
+              </div>
+              <div class="trend-stat">
+                <span class="stat-label">7-Day Avg</span>
+                <strong id="rollingAvgVal">—</strong>
+              </div>
+              <div class="trend-stat">
+                <span class="stat-label">14-Day Change</span>
+                <strong class="positive" id="trendDeltaVal">—</strong>
+              </div>
+            </div>
+            <div class="chart-wrap" id="weightChartWrap"></div>
+            <p class="muted-copy chart-caption">
+              Dots show noisy daily readings (water/salt shifts). The solid line shows your real underlying trend.
+            </p>
+          </div>
+
+          <!-- Weekly Consistency & Grace Day -->
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">Discipline With Grace</span>
+                <h2>This Week's Consistency</h2>
+              </div>
+              <span class="grace-badge" id="graceBadge">1 Grace Day left</span>
+            </div>
+            <div class="week-grid" id="weekGrid"></div>
+            <p class="muted-copy" id="consistencyCopy">
+              5/7 days hits your deficit effortlessly over a month. Tap a day to toggle On-Track or Grace Day.
+            </p>
+          </div>
+
+          <!-- Colleague Accountability Pod -->
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">Private Pod (4 Clinicians)</span>
+                <h2>Quiet Check-In</h2>
+              </div>
+              <span class="pod-tag">No public feed</span>
+            </div>
+            <div class="pod-list" id="podList"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="today" type="button">
+          <span class="nav-icon">✓</span>
+          <span class="nav-text">Today</span>
+        </button>
+        <button class="nav-btn" data-tab="ideas" type="button">
+          <span class="nav-icon">🥗</span>
+          <span class="nav-text">Meal Ideas</span>
+        </button>
+        <button class="nav-btn" data-tab="momentum" type="button">
+          <span class="nav-icon">📈</span>
+          <span class="nav-text">Momentum</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MODAL: 30-Second Craving Pause -->
+  <div class="modal-backdrop hidden" id="cravingModal" role="dialog" aria-modal="true" aria-labelledby="cravingModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">30-Second Reset</span>
+          <h2 id="cravingModalTitle">Pause Before You Snack</h2>
+        </div>
+        <button class="close-btn" id="closeCravingModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="cravingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Weigh-In -->
+  <div class="modal-backdrop hidden" id="weightModal" role="dialog" aria-modal="true" aria-labelledby="weightModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Morning Check-in</span>
+          <h2 id="weightModalTitle">Log Today's Weight</h2>
+        </div>
+        <button class="close-btn" id="closeWeightModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="weightForm" class="weight-form">
+        <label for="weightInput">Weight (kg)</label>
+        <input id="weightInput" type="number" step="0.1" min="40" max="220" required />
+        <p class="muted-copy">Logged as a single data point in your 7-day rolling trend—never judged in isolation.</p>
+        <button class="btn-primary full-width" type="submit">Save Reading</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
