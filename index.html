@@ -151,14 +151,26 @@
               </div>
             </div>
 
+            <!-- Step 4: Cuisine -->
+            <div class="filter-group">
+              <label class="filter-label">4. Cuisine / style</label>
+              <div class="chip-row" id="cuisineChips">
+                <button class="chip active" data-value="all" type="button">All</button>
+                <button class="chip" data-value="indian" type="button">🇮🇳 Indian (North &amp; South)</button>
+                <button class="chip" data-value="british" type="button">🇬🇧 British / UK Outlets</button>
+              </div>
+            </div>
+
             <!-- Optional Fridge Items -->
             <div class="filter-group" id="fridgeGroup">
               <label class="filter-label">In the fridge / cupboard (optional)</label>
               <div class="chip-row small" id="ingredientChips">
                 <button class="chip" data-value="eggs" type="button">Eggs</button>
-                <button class="chip" data-value="yogurt" type="button">Greek Yogurt / Skyr</button>
+                <button class="chip" data-value="yogurt" type="button">Greek Yoghurt / Skyr</button>
                 <button class="chip" data-value="chicken" type="button">Chicken</button>
-                <button class="chip" data-value="fish" type="button">Tuna / Salmon</button>
+                <button class="chip" data-value="fish" type="button">Fish / Prawns / Tuna</button>
+                <button class="chip" data-value="paneer" type="button">Paneer / Tofu</button>
+                <button class="chip" data-value="dal" type="button">Dal / Chickpeas</button>
                 <button class="chip" data-value="cheese" type="button">Cottage Cheese / Feta</button>
                 <button class="chip" data-value="oats" type="button">Oats</button>
               </div>
@@ -230,6 +242,37 @@
             <div class="pod-list" id="podList"></div>
           </div>
         </section>
+
+        <!-- TAB 4: UK & NHS RESOURCES -->
+        <section class="tab-panel" id="tab-resources" aria-label="UK and NHS Resources">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">Trusted UK Guidance</span>
+                <h2>NHS &amp; UK Support Resources</h2>
+              </div>
+              <span class="match-count" id="resourceCountBadge">13 resources</span>
+            </div>
+            <div class="filter-group">
+              <div class="chip-row small" id="resourceCategoryChips">
+                <button class="chip active" data-value="all" type="button">All</button>
+                <button class="chip" data-value="nhs" type="button">NHS &amp; Public Health</button>
+                <button class="chip" data-value="evidence" type="button">BDA Evidence</button>
+                <button class="chip" data-value="charity" type="button">Charities</button>
+                <button class="chip" data-value="community" type="button">Community</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card resource-notice">
+            <h3>Medical Conditions, Pregnancy &amp; NHS Tier 2/3</h3>
+            <p class="muted-copy">
+              If you have underlying health conditions, are pregnant, or want to ask about local NHS Tier 2/3 specialist services or prescription weight-management pathways, speak with your <strong>GP</strong> or local pharmacist about what is funded in your area.
+            </p>
+          </div>
+
+          <div class="meal-results" id="resourceList"></div>
+        </section>
       </main>
 
       <!-- Bottom Navigation -->
@@ -245,6 +288,10 @@
         <button class="nav-btn" data-tab="momentum" type="button">
           <span class="nav-icon">📈</span>
           <span class="nav-text">Momentum</span>
+        </button>
+        <button class="nav-btn" data-tab="resources" type="button">
+          <span class="nav-icon">📚</span>
+          <span class="nav-text">Resources</span>
         </button>
       </nav>
     </div>

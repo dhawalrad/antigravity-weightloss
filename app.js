@@ -24,7 +24,9 @@
         location: persona.defaultLocationFilter || "all",
         time: "all",
         goal: "all",
-        ingredients: []
+        cuisine: "all",
+        ingredients: [],
+        resourceCategory: "all"
       },
       weights: clone(DATA.initialWeights),
       weekDays: clone(DATA.initialWeekDays),
@@ -232,6 +234,10 @@
       if (state.filters.location !== "all" && meal.location !== state.filters.location) return false;
       if (state.filters.time !== "all" && meal.time > Number(state.filters.time)) return false;
       if (state.filters.goal !== "all" && meal.goal !== state.filters.goal) return false;
+      if (state.filters.cuisine && state.filters.cuisine !== "all") {
+        const mealCuisine = meal.cuisine || "british";
+        if (mealCuisine !== state.filters.cuisine) return false;
+      }
       if (state.filters.ingredients.length > 0) {
         const hasAny = state.filters.ingredients.some((ing) => meal.ingredients.includes(ing));
         if (!hasAny) return false;
@@ -249,6 +255,9 @@
     });
     document.querySelectorAll("#goalChips .chip").forEach((chip) => {
       chip.classList.toggle("active", chip.dataset.value === state.filters.goal);
+    });
+    document.querySelectorAll("#cuisineChips .chip").forEach((chip) => {
+      chip.classList.toggle("active", chip.dataset.value === (state.filters.cuisine || "all"));
     });
     document.querySelectorAll("#ingredientChips .chip").forEach((chip) => {
       chip.classList.toggle("active", state.filters.ingredients.includes(chip.dataset.value));
@@ -292,16 +301,54 @@
     matches.forEach((meal) => {
       const card = document.createElement("div");
       card.className = "meal-card";
+      const hasFullMacros =
+        typeof meal.carbs === "number" &&
+        typeof meal.fat === "number" &&
+        typeof meal.fibre === "number";
+      const macroStripHtml = `
+        <div class="macro-strip">
+          <span class="macro-chip">~${meal.kcal} kcal</span>
+          <span class="macro-chip">${meal.protein}g Protein</span>
+          ${hasFullMacros ? `<span class="macro-chip neutral">${meal.carbs}g Carbs</span>` : ""}
+          ${hasFullMacros ? `<span class="macro-chip neutral">${meal.fat}g Fat</span>` : ""}
+          ${hasFullMacros ? `<span class="macro-chip neutral">${meal.fibre}g Fibre</span>` : ""}
+        </div>
+      `;
+      const detailsHtml =
+        meal.ingredientList || meal.easySwap
+          ? `
+          <details class="recipe-details">
+            <summary>UK Ingredients, Method &amp; Easy Swap</summary>
+            <div class="recipe-details-body">
+              ${
+                meal.ingredientList
+                  ? `<div><strong>UK Ingredients:</strong><ul>${meal.ingredientList
+                      .map((item) => `<li>${item}</li>`)
+                      .join("")}</ul></div>`
+                  : ""
+              }
+              <div><strong>Method:</strong> ${meal.steps}</div>
+              ${
+                meal.easySwap
+                  ? `<p class="easy-swap-note"><strong>Easy Swap:</strong> ${meal.easySwap}</p>`
+                  : ""
+              }
+            </div>
+          </details>
+        `
+          : `<p class="meal-steps"><strong>How:</strong> ${meal.steps}</p>`;
+
       card.innerHTML = `
         <div class="meal-meta-row">
           <span class="context-pill">${meal.locationLabel}</span>
-          <span class="macro-pill">${meal.protein}g protein · ~${meal.kcal} kcal</span>
+          <span class="time-tag">⏱ ~${meal.time} min${meal.time > 1 ? "s" : ""}</span>
         </div>
         <h3 class="meal-title">${meal.title}</h3>
+        ${macroStripHtml}
         <p class="meal-why">${meal.why}</p>
-        <p class="meal-steps"><strong>How:</strong> ${meal.steps}</p>
+        ${detailsHtml}
         <div class="meal-footer">
-          <span class="time-tag">⏱ ~${meal.time} min${meal.time > 1 ? "s" : ""}</span>
+          <span class="time-tag">${(meal.cuisine || "british") === "indian" ? "🇮🇳 Indian" : "🇬🇧 UK / British"}</span>
           <button class="btn-primary" type="button">Log to Today</button>
         </div>
       `;
@@ -441,6 +488,51 @@
     });
   }
 
+  // Render Resources Tab
+  function renderResources() {
+    const activeCat = state.filters.resourceCategory || "all";
+    document.querySelectorAll("#resourceCategoryChips .chip").forEach((chip) => {
+      chip.classList.toggle("active", chip.dataset.value === activeCat);
+    });
+
+    const items = (DATA.resources || []).filter((r) => activeCat === "all" || r.category === activeCat);
+    const badge = document.getElementById("resourceCountBadge");
+    if (badge) {
+      badge.textContent = `${items.length} ${items.length === 1 ? "resource" : "resources"}`;
+    }
+
+    const list = document.getElementById("resourceList");
+    if (!list) return;
+    list.innerHTML = "";
+
+    items.forEach((res) => {
+      const card = document.createElement("div");
+      card.className = "resource-card";
+      const linkHtml = res.url
+        ? `<a class="resource-link" href="${res.url}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>`
+        : `<span class="time-tag">GP / Pharmacy referral</span>`;
+      const tagsHtml = (res.tags || [])
+        .map((t) => `<span class="macro-chip neutral">${t}</span>`)
+        .join("");
+
+      card.innerHTML = `
+        <div class="meal-meta-row">
+          <span class="context-pill">${res.categoryLabel}</span>
+          ${linkHtml}
+        </div>
+        <h3 class="meal-title">${res.title}</h3>
+        <p class="meal-why">${res.approvedText}</p>
+        <div class="resource-meta-block">
+          <div><strong>Who it's for:</strong> ${res.whoItsFor}</div>
+          <div><strong>Limits:</strong> ${res.limits}</div>
+          <div><strong>Source:</strong> ${res.source}</div>
+        </div>
+        <div class="resource-tags">${tagsHtml}</div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
   // Craving Pause Modal
   function openCravingModal() {
     const modal = document.getElementById("cravingModal");
@@ -562,6 +654,22 @@
       });
     });
 
+    document.querySelectorAll("#cuisineChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.filters.cuisine = chip.dataset.value;
+        saveState();
+        renderIdeas();
+      });
+    });
+
+    document.querySelectorAll("#resourceCategoryChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.filters.resourceCategory = chip.dataset.value;
+        saveState();
+        renderResources();
+      });
+    });
+
     document.querySelectorAll("#ingredientChips .chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const val = chip.dataset.value;
@@ -576,7 +684,7 @@
     });
 
     document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-      state.filters = { location: "all", time: "all", goal: "all", ingredients: [] };
+      state.filters = { location: "all", time: "all", goal: "all", cuisine: "all", ingredients: [] };
       saveState();
       renderIdeas();
     });
@@ -625,6 +733,7 @@
     renderToday();
     renderIdeas();
     renderMomentum();
+    renderResources();
   }
 
   bindEvents();

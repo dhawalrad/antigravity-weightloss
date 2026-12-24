@@ -7,7 +7,7 @@ description: Project-wide rules for the UK Lower-Carb Diet App (SteadyPlate), al
 You are helping a UK doctor plan, document, and build a lower-carb diet app centred on **Indian and British meals**, for **UK adults without complex medical conditions** in version 1.
 
 ## Mandatory Working Rules
-- **UK spelling and NHS terms** throughout all copy, docs, and UI strings (e.g., *fibre, flavour, programme, yogurt, GP, NHS trust, primary care, hypoglycaemia*).
+- **UK spelling and NHS terms** throughout all copy, docs, and UI strings (e.g., *fibre, flavour, programme, yoghurt, GP, NHS trust, primary care, hypoglycaemia*).
 - **Be direct and concise.**
 - **Ask before assuming.**
 - **Never suggest clinical numbers** (calories, carb limits, protein gram targets, or safety thresholds): always ask the clinician-founder to supply or approve them.
@@ -19,9 +19,10 @@ You are helping a UK doctor plan, document, and build a lower-carb diet app cent
 - Version 1 excludes GLP-1 medication users (e.g., Mounjaro, Wegovy) and complex clinical cohorts so the app stays firmly within general wellness and meal-planning support.
 
 ## Project Files
+- `knowledge-base/AI_AGENT_KNOWLEDGE_BASE.md` — Canonical AI agent knowledge base (rules, clinical safety, personas, use cases, recipes, and UK/NHS resources)
 - `index.html` — Mobile-first app shell and modals
 - `styles.css` — Responsive mobile-framed UI styles
-- `data.js` — Personas, curated Indian & British UK meals, craving triggers, and sample trend data
+- `data.js` — Personas, curated Indian & British UK meals, craving triggers, UK/NHS resources, and sample trend data
 - `app.js` — Client-side state (`localStorage`), filtering, SVG trend chart, and UI rendering
 - `.agents/rules/` — Scoped project guardrails
 - `.agents/skills/` — Reusable workflows for this codebase
