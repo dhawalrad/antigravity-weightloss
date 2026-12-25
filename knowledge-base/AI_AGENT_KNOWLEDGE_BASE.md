@@ -141,3 +141,34 @@ Dietary attrition among busy UK adults rarely comes from not knowing what health
 2. **Exact Onboarding Exclusion List:** Confirm full list of excluded medical conditions alongside pregnancy, eating disorders, insulin/sulphonylureas/SGLT2i, and GLP-1s.
 3. **Onboarding Gate Implementation:** Wire Screen 1 (Clinical Safety Gate + UK GDPR Consent) into `steadyplate-mvp` before inviting beta testers.
 4. **Google Drive Sync:** Sign into `gdocs` in Antigravity Plugins Manager if you want `1. User Personas` (dropping Persona 6) and `3. App Building Journey & Learning` (Gemini API) updated directly in Google Drive.
+
+---
+
+## 8. Founder Reference Plan & Meticulous Component-Level Planning Standard
+
+### 8.1 Real-World Founder Reference Case (`111.6 kg` → `14 kg` Lost)
+Provided by the clinician-founder (`18 Sep '26 – 29 Sep '26`, coach notes by Manish Padia) as the proven real-world reference standard when starting at **`111.6 kg`** (achieving **`14 kg` weight loss**):
+
+* **Daily Plan Total:** **`2,371 kcal`** | **Protein:** `155g` (target `154g`) | **Carbs:** `266g` (target `267g`) | **Fat:** `80g` (target `79g`)
+
+| Meal Window | Meal Subtotal | Exact Component Breakdown (`g` / `ml`, `kcal`, `P / C / F`) |
+| :--- | :--- | :--- |
+| **Breakfast** | `~858 kcal`<br>`P: 53g · C: 67g · F: 40g` | • **Egg:** `3 large` (`216 kcal` · P18 C0 F14)<br>• **Siete Sourdough:** `96 g` (`240 kcal` · P8 C44 F3)<br>• **Avocado:** `100 g` (`160 kcal` · P2 C8 F14)<br>• **Butter:** `10 g` (`72 kcal` · P0 C0 F8)<br>• **Whey Zero:** `30 g` (`112 kcal` · P25 C1 F1)<br>• **Raw Berries:** `100 g` (`58 kcal` · P0 C14 F0) |
+| **Lunch** | `510 kcal · P: 15.7g` | • **Potato:** `100 g` (`77 kcal` · P2 C17 F0)<br>• **Coconut / Olive Oil:** `10 g` (`83 kcal` · P0 C0 F9)<br>• **Veggies (cook in any form):** `150 g` (`54 kcal` · P1 C12 F0)<br>• **Rice / Wheat (uncooked):** `70 g` (`240 kcal` · P7 C53 F0)<br>• **Yoghurt (Dahi):** `100 g` (`55 kcal` · P5 C7 F0) |
+| **Evening Snacks** | `391 kcal · P: 31.1g` | • **Nuts (Almond/Cashew/Pista/Walnut/Peanut):** `20 g` (`113 kcal` · P4 C2 F9)<br>• **Quaker Butter Rice Cake:** `21 g` (`88 kcal` · P1 C17 F2)<br>• **Whey Zero:** `30 g` (`112 kcal` · P25 C1 F1)<br>• **Fruit (Apple/Mango/Banana/Pear/Guava/Papaya/Watermelon):** `150 g` (`78 kcal` · P0 C20 F0) |
+| **Dinner** | `610 kcal · P: 54.6g` | • **Coconut / Olive Oil:** `10 g` (`83 kcal` · P0 C0 F9)<br>• **Chicken Breast:** `150 g` (`232 kcal` · P46 C0 F5)<br>• **Rice / Wheat (uncooked):** `70 g` (`240 kcal` · P7 C53 F0)<br>• **Veggies (cook in any form):** `150 g` (`54 kcal` · P1 C12 F0) |
+
+* **Approved 1-to-1 Swaps (Coach Notes):**
+  * `20 g` nuts ↔ `30 g` makhana / popcorn / puffed rice / roasted chana
+  * `50 g` rice (uncooked) ↔ `100 g` noodles
+
+### 8.2 Mandatory Output Standard When Analysing Weight, BMI & Weight-Loss Plans
+Whenever an AI agent (or the app's Gemini meal-plan builder) analyses a user's **weight, BMI, and weight-loss plan**, it should produce plans with this exact meticulous structure:
+
+1. **Component-Level Precision (`g` or `ml`):** Break every meal into individual ingredients with exact `g` or `ml` weights (clearly noting **uncooked/dry vs. cooked** for rice, atta/wheat, and dal) plus **explicit cooking oil/butter allowances** (e.g., `10 g` oil/butter) so hidden cooking fats are accounted for.
+2. **Per-Component Macros & Calories:** Show `kcal`, `Protein (g)`, `Carbs (g)`, and `Fat (g)` for each ingredient, plus meal subtotals and the daily total.
+3. **Flexible Cultural Preparation:** Allow flexible cooking (`"Veggies 150g — cook in any form"`) so users can prepare familiar Indian sabzi/curries or British meals without rigid restaurant-style recipes.
+4. **Protein Spacing & Supplement Bridging:** Split protein across meals and include **Whey / Plant Protein Isolate slots** (e.g., `30 g` scoop at breakfast and/or between-meal/post-exercise snack) whenever standard Indian/home meals leave a protein shortfall.
+5. **Equal-Calorie Swap Notes:** Pair high-calorie or repetitive items with verified 1-to-1 alternatives (e.g., nuts ↔ roasted chana/makhana).
+6. **Dynamic Scaling (Safety & Lower-Carb Rule):** Never blindly copy `2,371 kcal / 266g carbs` onto smaller, sedentary, or older users—scale `g`/`ml` portions dynamically to the user's **current weight, BMI, activity level, lower-carb preference, and clinician-approved targets/floors (`[Clinician to define]`)**.
+

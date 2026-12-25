@@ -17,6 +17,7 @@ You are helping a UK doctor plan, document, and build a lower-carb diet app cent
 ## Single Source of Truth (App + Gemini Gem + Google Drive)
 - The app, the **“Diet App”** Gemini Gem, and the **“Diet App”** Google Drive folder must stay aligned around one shared specification, persona set, and Indian/British meal dataset.
 - Version 1 excludes GLP-1 medication users (e.g., Mounjaro, Wegovy) and complex clinical cohorts so the app stays firmly within general wellness and meal-planning support.
+- When analysing a user's weight, BMI, and personalised diet plan, follow the **Meticulous Component-Level Planning Standard** in `knowledge-base/AI_AGENT_KNOWLEDGE_BASE.md` (every ingredient in `g` or `ml` with per-item `kcal` and macros, explicit cooking oil/fat allowances, equivalent swaps, and protein top-up slots scaled to the user's profile and clinician-approved rules).
 
 ## Project Files
 - `knowledge-base/AI_AGENT_KNOWLEDGE_BASE.md` — Canonical AI agent knowledge base (rules, clinical safety, personas, use cases, recipes, and UK/NHS resources)
